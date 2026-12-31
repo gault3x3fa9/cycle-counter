@@ -15,6 +15,11 @@
 #include <math.h>
 #include <CycleCounter.h>
 
+// Some cores (e.g. ESP32 generic) do not define LED_BUILTIN.
+#ifndef LED_BUILTIN
+#define LED_BUILTIN 2  // typical dev-board LED pin; adjust for your board
+#endif
+
 // F_CPU is defined by all mainstream Arduino cores; fall back to 48 MHz.
 #ifndef F_CPU
 #define F_CPU 48000000UL
