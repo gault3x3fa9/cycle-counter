@@ -1,0 +1,22 @@
+# Build artifacts
+*.o
+*.a
+*.elf
+*.hex
+*.bin
+*.eep
+*.map
+
+# Arduino IDE / arduino-cli build output
+build/
+
+# Host test binaries
+cc_test
+cc_test.exe
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

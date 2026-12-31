@@ -1,0 +1,14 @@
+# Syntax coloring map for CycleCounter
+
+# Classes (KEYWORD1)
+CycleCounter	KEYWORD1
+ScopedTimer	KEYWORD1
+
+# Methods and functions (KEYWORD2)
+cycles	KEYWORD2
+elapsed_cycles	KEYWORD2
+to_us	KEYWORD2
+to_ms	KEYWORD2
+begin	KEYWORD2
+overhead_cycles	KEYWORD2
+micros_to_cycles	KEYWORD2

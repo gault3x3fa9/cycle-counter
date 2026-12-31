@@ -1,0 +1,60 @@
+name: CI
+
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  host-tests:
+    name: Host unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build and run host tests
+        run: g++ -Wall -Wextra -Wpedantic -std=gnu++11 -I src extras/test/test_cyclecounter.cpp -o cc_test && ./cc_test
+
+  lint:
+    name: Arduino library lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run arduino-lint
+        uses: arduino/arduino-lint-action@v2
+        with:
+          library-manager: submit
+          compliance: specification
+
+  compile-examples:
+    name: Compile examples (${{ matrix.fqbn }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # AVR: exercises the micros() fallback path
+          - fqbn: arduino:avr:uno
+          # ESP32 (Xtensa): fallback path
+          - fqbn: esp32:esp32:esp32
+            platforms: |
+              - name: esp32:esp32
+                source-url: https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          # DWT path on a real ARM target (Cortex-M4 Nucleo-F401RE)
+          # STM32 target - verify fqbn options
+          - fqbn: STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F401RE
+            platforms: |
+              - name: STMicroelectronics:stm32
+                source-url: https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Compile sketches
+        uses: arduino/compile-sketches@v1
+        with:
+          fqbn: ${{ matrix.fqbn }}
+          platforms: ${{ matrix.platforms }}
+          sketch-paths: |
+            - examples/CycleBench/CycleBench.ino
+            - examples/ScopedTiming/ScopedTiming.ino
